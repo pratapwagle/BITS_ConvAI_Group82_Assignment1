@@ -2,7 +2,7 @@
 
 Phase I project **P10, Constraint-Aware Travel Planner**, for Conversational AI (S1-26_AIMLCZG521).
 
-The architecture and problem statement for the Phase I report are in [specs/architecture.md](specs/architecture.md).
+The architecture and problem statement for the Phase I report are in [docs/architecture.md](docs/architecture.md).
 
 Registration numbers: 2024ac05231, 2025aa05032, 2025ab05307, 2025aa05089.
 

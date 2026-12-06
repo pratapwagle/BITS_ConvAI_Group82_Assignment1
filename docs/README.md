@@ -1,4 +1,4 @@
-# specs
+# docs
 
 `architecture.md` is the Phase I problem statement and architecture for Group 82, project P10.
 
