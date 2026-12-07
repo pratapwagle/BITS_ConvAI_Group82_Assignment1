@@ -1,0 +1,7 @@
+# Task 1 conversation shell. Versions checked on PyPI on 7 Dec 2026.
+fastapi==0.165.2
+uvicorn==0.56.0
+pydantic==2.14.4
+streamlit==1.68.0
+httpx==0.29.0
+pytest==9.2.0
