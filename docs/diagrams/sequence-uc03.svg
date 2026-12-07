@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="860" viewBox="0 0 1160 860">
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="800" viewBox="0 0 1160 800">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <style>
 .title { font: 700 18px Arial, Helvetica, sans-serif; fill: #1B384C; }
@@ -14,52 +14,44 @@
   <marker id="t" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1F6F78"/></marker>
   <marker id="w" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8A4B08"/></marker>
 </defs>
-<text class="title" x="24" y="28">Figure 3. Sequence — UC-03, budget revision using stored slots</text>
-<text class="sub" x="24" y="48">“My budget is 15000” contains no city and no date. The tool arguments come from the memory read.</text>
-<rect x="22" y="64" width="116" height="30" rx="4" fill="#1B384C"/>
-<text class="tag" x="80" y="84" text-anchor="middle">User</text>
-<line x1="80" y1="94" x2="80" y2="800" stroke="#d5dde1" stroke-width="1"/>
-<rect x="202" y="64" width="116" height="30" rx="4" fill="#1B384C"/>
-<text class="tag" x="260" y="84" text-anchor="middle">API</text>
-<line x1="260" y1="94" x2="260" y2="800" stroke="#d5dde1" stroke-width="1"/>
-<rect x="392" y="64" width="116" height="30" rx="4" fill="#1B384C"/>
-<text class="tag" x="450" y="84" text-anchor="middle">Orchestrator</text>
-<line x1="450" y1="94" x2="450" y2="800" stroke="#d5dde1" stroke-width="1"/>
-<rect x="622" y="64" width="116" height="30" rx="4" fill="#1B384C"/>
-<text class="tag" x="680" y="84" text-anchor="middle">Memory</text>
-<line x1="680" y1="94" x2="680" y2="800" stroke="#d5dde1" stroke-width="1"/>
-<rect x="822" y="64" width="116" height="30" rx="4" fill="#1B384C"/>
-<text class="tag" x="880" y="84" text-anchor="middle">Model</text>
-<line x1="880" y1="94" x2="880" y2="800" stroke="#d5dde1" stroke-width="1"/>
-<rect x="1002" y="64" width="116" height="30" rx="4" fill="#1B384C"/>
+<text class="title" x="24" y="28">Figure 3. Sequence — UC-03 through the running shell</text>
+<text class="sub" x="24" y="48">The budget sentence has no city. handle_turn still passes the saved cities into run_sequence.</text>
+<rect x="8" y="64" width="124" height="30" rx="4" fill="#1B384C"/>
+<text class="tag" x="70" y="84" text-anchor="middle">User</text>
+<line x1="70" y1="94" x2="70" y2="760" stroke="#d5dde1" stroke-width="1"/>
+<rect x="168" y="64" width="124" height="30" rx="4" fill="#1B384C"/>
+<text class="tag" x="230" y="84" text-anchor="middle">Streamlit</text>
+<line x1="230" y1="94" x2="230" y2="760" stroke="#d5dde1" stroke-width="1"/>
+<rect x="358" y="64" width="124" height="30" rx="4" fill="#1B384C"/>
+<text class="tag" x="420" y="84" text-anchor="middle">FastAPI</text>
+<line x1="420" y1="94" x2="420" y2="760" stroke="#d5dde1" stroke-width="1"/>
+<rect x="568" y="64" width="124" height="30" rx="4" fill="#1B384C"/>
+<text class="tag" x="630" y="84" text-anchor="middle">handle_turn</text>
+<line x1="630" y1="94" x2="630" y2="760" stroke="#d5dde1" stroke-width="1"/>
+<rect x="798" y="64" width="124" height="30" rx="4" fill="#1B384C"/>
+<text class="tag" x="860" y="84" text-anchor="middle">Memory</text>
+<line x1="860" y1="94" x2="860" y2="760" stroke="#d5dde1" stroke-width="1"/>
+<rect x="998" y="64" width="124" height="30" rx="4" fill="#1B384C"/>
 <text class="tag" x="1060" y="84" text-anchor="middle">Tools</text>
-<line x1="1060" y1="94" x2="1060" y2="800" stroke="#d5dde1" stroke-width="1"/>
-<line x1="80" y1="130" x2="260" y2="130" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<text class="lbl" x="86" y="124" text-anchor="start">My budget is 15000</text>
-<line x1="260" y1="175" x2="450" y2="175" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<text class="lbl" x="266" y="169" text-anchor="start">text and session id</text>
-<line x1="450" y1="230" x2="680" y2="230" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<text class="lbl" x="456" y="224" text-anchor="start">READ slots and itinerary v1</text>
-<line x1="680" y1="285" x2="450" y2="285" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
-<text class="lbl" x="674" y="279" text-anchor="end">Bengaluru, Jaipur, 10-12 Dec, budget 20000</text>
-<line x1="450" y1="340" x2="880" y2="340" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<text class="lbl" x="456" y="334" text-anchor="start">prompt: slots + last 6 turns</text>
-<line x1="880" y1="395" x2="450" y2="395" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
-<text class="lbl" x="874" y="389" text-anchor="end">slot delta budget_inr = 15000</text>
-<line x1="450" y1="450" x2="1060" y2="450" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<text class="lbl" x="456" y="444" text-anchor="start">lookup_route(Bengaluru, Jaipur)</text>
-<line x1="1060" y1="505" x2="450" y2="505" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
-<text class="lbl" x="1054" y="499" text-anchor="end">one_way 1800; transport 3600</text>
-<line x1="450" y1="560" x2="1060" y2="560" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<text class="lbl" x="456" y="554" text-anchor="start">estimate_stay(Jaipur, 2)</text>
-<line x1="1060" y1="615" x2="450" y2="615" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
-<text class="lbl" x="1054" y="609" text-anchor="end">stay 5000</text>
-<line x1="450" y1="670" x2="1060" y2="670" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<text class="lbl" x="456" y="664" text-anchor="start">check_budget(3600, 5000, 15000)</text>
-<line x1="1060" y1="725" x2="450" y2="725" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
-<text class="lbl" x="1054" y="719" text-anchor="end">feasible; total 8600; surplus 6400</text>
-<line x1="450" y1="770" x2="680" y2="770" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<text class="lbl" x="456" y="764" text-anchor="start">WRITE v1 superseded, v2 active</text>
-<line x1="260" y1="820" x2="80" y2="820" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
-<text class="lbl" x="90" y="812" text-anchor="start">revised draft, total 8600, not a booking</text>
+<line x1="1060" y1="94" x2="1060" y2="760" stroke="#d5dde1" stroke-width="1"/>
+<line x1="70" y1="140" x2="230" y2="140" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="lbl" x="78" y="134" text-anchor="start">My budget is 15000</text>
+<line x1="230" y1="190" x2="420" y2="190" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="lbl" x="238" y="184" text-anchor="start">POST /sessions/{id}/messages</text>
+<line x1="420" y1="240" x2="630" y2="240" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="lbl" x="428" y="234" text-anchor="start">cleaned text, session id</text>
+<line x1="630" y1="300" x2="860" y2="300" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="lbl" x="638" y="294" text-anchor="start">READ slots and itinerary</text>
+<line x1="860" y1="360" x2="630" y2="360" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
+<text class="lbl" x="852" y="354" text-anchor="end">Jaipur, Bengaluru, 10-12 Dec, budget 20000</text>
+<line x1="630" y1="430" x2="1060" y2="430" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="lbl" x="638" y="424" text-anchor="start">run_sequence(saved slots)</text>
+<line x1="1060" y1="500" x2="630" y2="500" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
+<text class="lbl" x="1052" y="494" text-anchor="end">trace, or tools_not_connected today</text>
+<line x1="630" y1="570" x2="860" y2="570" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="lbl" x="638" y="564" text-anchor="start">WRITE budget 15000 and the reply</text>
+<line x1="420" y1="640" x2="230" y2="640" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
+<text class="lbl" x="412" y="634" text-anchor="end">JSON reply</text>
+<line x1="230" y1="700" x2="70" y2="700" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
+<text class="lbl" x="222" y="694" text-anchor="end">show the reply</text>
 </svg>

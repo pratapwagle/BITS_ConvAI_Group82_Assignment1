@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="720" viewBox="0 0 1140 720">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="460" viewBox="0 0 1080 460">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <style>
 .title { font: 700 18px Arial, Helvetica, sans-serif; fill: #1B384C; }
@@ -15,89 +15,49 @@
   <marker id="w" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8A4B08"/></marker>
 </defs>
 <text class="title" x="24" y="30">Figure 2. Component diagram</text>
-<text class="sub" x="24" y="50">Each arrow is the payload between two components. State is read and written only through the memory store.</text>
-<rect x="30" y="74" width="170" height="70" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
-<text class="box" x="115.0" y="96" text-anchor="middle">CLI</text>
-<text class="small" x="115.0" y="114" text-anchor="middle">python -m src.cli</text>
-<rect x="250" y="74" width="250" height="70" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
-<text class="box" x="375.0" y="96" text-anchor="middle">FastAPI</text>
-<text class="small" x="375.0" y="114" text-anchor="middle">POST /sessions</text>
-<text class="small" x="375.0" y="128" text-anchor="middle">POST /sessions/{id}/messages</text>
-<rect x="550" y="74" width="200" height="70" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
-<text class="box" x="650.0" y="96" text-anchor="middle">Preprocess</text>
-<text class="small" x="650.0" y="114" text-anchor="middle">src/preprocess.py</text>
-<rect x="800" y="74" width="220" height="70" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
-<text class="box" x="910.0" y="96" text-anchor="middle">Error paths</text>
-<text class="small" x="910.0" y="114" text-anchor="middle">Structured tool errors</text>
-<text class="small" x="910.0" y="128" text-anchor="middle">No guessed fare</text>
-<line x1="200" y1="109" x2="250" y2="109" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<text class="lbl" x="206" y="100" text-anchor="start">text</text>
-<line x1="500" y1="109" x2="550" y2="109" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<text class="lbl" x="506" y="100" text-anchor="start">raw</text>
-<rect x="300" y="190" width="400" height="88" rx="6" fill="#E7F2F3" stroke="#1F6F78" stroke-width="1.4"/>
-<text class="box" x="500.0" y="212" text-anchor="middle">Orchestrator  src/orchestrator.py</text>
-<text class="small" x="500.0" y="230" text-anchor="middle">Decides collect, quote, revise, or answer.</text>
-<text class="small" x="500.0" y="244" text-anchor="middle">Applies the slot delta in code.</text>
-<line x1="650" y1="144" x2="560" y2="190" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<text class="lbl" x="560" y="170" text-anchor="start">cleaned text</text>
-<rect x="30" y="330" width="200" height="84" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
-<text class="box" x="130.0" y="352" text-anchor="middle">Prompt builder</text>
-<text class="small" x="130.0" y="370" text-anchor="middle">Rules + slot JSON</text>
-<text class="small" x="130.0" y="384" text-anchor="middle">+ last 6 messages</text>
-<rect x="250" y="330" width="200" height="84" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
-<text class="box" x="350.0" y="352" text-anchor="middle">LLM client</text>
-<text class="small" x="350.0" y="370" text-anchor="middle">src/llm.py</text>
-<text class="small" x="350.0" y="384" text-anchor="middle">temperature 0</text>
-<rect x="470" y="330" width="200" height="84" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
-<text class="box" x="570.0" y="352" text-anchor="middle">Tool registry</text>
-<text class="small" x="570.0" y="370" text-anchor="middle">src/tools/registry.py</text>
-<text class="small" x="570.0" y="384" text-anchor="middle">Pydantic, cap 4</text>
-<rect x="690" y="330" width="200" height="84" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
-<text class="box" x="790.0" y="352" text-anchor="middle">Reply validator</text>
-<text class="small" x="790.0" y="370" text-anchor="middle">src/validate_reply.py</text>
-<text class="small" x="790.0" y="384" text-anchor="middle">INR must match trace</text>
-<rect x="910" y="330" width="200" height="84" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
-<text class="box" x="1010.0" y="352" text-anchor="middle">Slot checks</text>
-<text class="small" x="1010.0" y="370" text-anchor="middle">src/slots.py</text>
-<text class="small" x="1010.0" y="384" text-anchor="middle">dates and budget</text>
-<line x1="500" y1="278" x2="130" y2="330" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<line x1="500" y1="278" x2="350" y2="330" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<line x1="500" y1="278" x2="570" y2="330" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<line x1="500" y1="278" x2="790" y2="330" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<line x1="500" y1="278" x2="1010" y2="330" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<text class="lbl" x="40" y="322" text-anchor="start">context</text>
-<text class="lbl" x="260" y="322" text-anchor="start">prompt</text>
-<text class="lbl" x="480" y="322" text-anchor="start">tool call</text>
-<text class="lbl" x="700" y="322" text-anchor="start">draft</text>
-<text class="lbl" x="920" y="322" text-anchor="start">delta</text>
-<rect x="30" y="460" width="200" height="70" rx="6" fill="#F7F1E8" stroke="#8A4B08" stroke-width="1.4"/>
-<text class="box" x="130.0" y="482" text-anchor="middle">lookup_route</text>
-<text class="small" x="130.0" y="500" text-anchor="middle">or status not_found</text>
-<line x1="570" y1="414" x2="130" y2="460" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="250" y="460" width="200" height="70" rx="6" fill="#F7F1E8" stroke="#8A4B08" stroke-width="1.4"/>
-<text class="box" x="350.0" y="482" text-anchor="middle">estimate_stay</text>
-<text class="small" x="350.0" y="500" text-anchor="middle">nights times nightly</text>
-<line x1="570" y1="414" x2="350" y2="460" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="470" y="460" width="200" height="70" rx="6" fill="#F7F1E8" stroke="#8A4B08" stroke-width="1.4"/>
-<text class="box" x="570.0" y="482" text-anchor="middle">check_budget</text>
-<text class="small" x="570.0" y="500" text-anchor="middle">feasible or deficit</text>
-<line x1="570" y1="414" x2="570" y2="460" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="690" y="460" width="200" height="70" rx="6" fill="#F7F1E8" stroke="#8A4B08" stroke-width="1.4"/>
-<text class="box" x="790.0" y="482" text-anchor="middle">build_itinerary</text>
-<text class="small" x="790.0" y="500" text-anchor="middle">only when feasible</text>
-<line x1="570" y1="414" x2="790" y2="460" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="30" y="580" width="520" height="110" rx="6" fill="#E7F2F3" stroke="#1F6F78" stroke-width="1.4"/>
-<text class="box" x="290.0" y="602" text-anchor="middle">SQLite memory (L5)   src/memory/store.py</text>
-<text class="small" x="290.0" y="620" text-anchor="middle">READ slots, step, itinerary, last 6 messages.</text>
-<text class="small" x="290.0" y="634" text-anchor="middle">WRITE the new slot, the trace, and supersede the old itinerary.</text>
-<rect x="590" y="580" width="520" height="110" rx="6" fill="#F7F1E8" stroke="#8A4B08" stroke-width="1.4"/>
-<text class="box" x="850.0" y="602" text-anchor="middle">Catalogue   data/catalogue.json</text>
-<text class="small" x="850.0" y="620" text-anchor="middle">Symmetric synthetic fares for six cities.</text>
-<text class="small" x="850.0" y="634" text-anchor="middle">Only the tools read this file. No network.</text>
-
-
-
-
-<polyline points="300,234 18,234 18,635 30,635" fill="none" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
-<text class="lbl" x="24" y="226">task row</text>
+<text class="sub" x="24" y="50">The page does not open the task row. FastAPI is the only caller of handle_turn.</text>
+<rect x="30" y="74" width="200" height="78" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
+<text class="box" x="130.0" y="96" text-anchor="middle">Streamlit</text>
+<text class="small" x="130.0" y="114" text-anchor="middle">src/app.py</text>
+<text class="small" x="130.0" y="128" text-anchor="middle">session id only</text>
+<rect x="270" y="74" width="220" height="78" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
+<text class="box" x="380.0" y="96" text-anchor="middle">FastAPI</text>
+<text class="small" x="380.0" y="114" text-anchor="middle">src/api.py</text>
+<text class="small" x="380.0" y="128" text-anchor="middle">GET /health, POST /sessions</text>
+<rect x="530" y="74" width="200" height="78" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
+<text class="box" x="630.0" y="96" text-anchor="middle">Preprocess</text>
+<text class="small" x="630.0" y="114" text-anchor="middle">src/preprocess.py</text>
+<text class="small" x="630.0" y="128" text-anchor="middle">1000-character cap</text>
+<rect x="770" y="74" width="250" height="78" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
+<text class="box" x="895.0" y="96" text-anchor="middle">handle_turn</text>
+<text class="small" x="895.0" y="114" text-anchor="middle">src/orchestrator.py</text>
+<text class="small" x="895.0" y="128" text-anchor="middle">collect, quote, revise, answer</text>
+<line x1="230" y1="113" x2="270" y2="113" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="lbl" x="236" y="104" text-anchor="start">text</text>
+<line x1="490" y1="113" x2="530" y2="113" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="lbl" x="496" y="104" text-anchor="start">raw</text>
+<line x1="730" y1="113" x2="770" y2="113" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="lbl" x="736" y="104" text-anchor="start">clean</text>
+<rect x="30" y="210" width="300" height="90" rx="6" fill="#F7F1E8" stroke="#8A4B08" stroke-width="1.4"/>
+<text class="box" x="180.0" y="232" text-anchor="middle">StandInExtractor</text>
+<text class="small" x="180.0" y="250" text-anchor="middle">src/standins.py</text>
+<text class="small" x="180.0" y="264" text-anchor="middle">Task 4 replaces this</text>
+<rect x="360" y="210" width="320" height="90" rx="6" fill="#E7F2F3" stroke="#1F6F78" stroke-width="1.4"/>
+<text class="box" x="520.0" y="232" text-anchor="middle">StandInMemory</text>
+<text class="small" x="520.0" y="250" text-anchor="middle">src/standins.py</text>
+<text class="small" x="520.0" y="264" text-anchor="middle">Task 3 replaces this with SQLite</text>
+<rect x="710" y="210" width="340" height="90" rx="6" fill="#F7F1E8" stroke="#8A4B08" stroke-width="1.4"/>
+<text class="box" x="880.0" y="232" text-anchor="middle">StandInTools</text>
+<text class="small" x="880.0" y="250" text-anchor="middle">src/standins.py</text>
+<text class="small" x="880.0" y="264" text-anchor="middle">Task 2 replaces run_sequence</text>
+<line x1="850" y1="152" x2="180" y2="210" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="lbl" x="400" y="190" text-anchor="start">slot delta</text>
+<line x1="860" y1="152" x2="520" y2="210" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
+<text class="lbl" x="620" y="176" text-anchor="start">task row</text>
+<line x1="900" y1="152" x2="880" y2="210" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="lbl" x="910" y="176" text-anchor="start">slots</text>
+<rect x="30" y="350" width="1020" height="80" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
+<text class="box" x="540.0" y="372" text-anchor="middle">Reply check inside handle_turn</text>
+<text class="small" x="540.0" y="390" text-anchor="middle">Amounts written as a number plus INR must already be in the trace, the itinerary, or the saved slots.</text>
+<text class="small" x="540.0" y="404" text-anchor="middle">Task 4 moves this check to src/validate_reply.py.</text>
 </svg>

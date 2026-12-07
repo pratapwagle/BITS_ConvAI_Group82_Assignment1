@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="520" viewBox="0 0 1180 520">
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="530" viewBox="0 0 1160 530">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <style>
 .title { font: 700 18px Arial, Helvetica, sans-serif; fill: #1B384C; }
@@ -15,49 +15,42 @@
   <marker id="w" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8A4B08"/></marker>
 </defs>
 <text class="title" x="24" y="32">Figure 1. Overall architecture — one conversational turn</text>
-<text class="sub" x="24" y="52">Flow required by the brief: user input, orchestrator, tool and memory operations, validated output.</text>
-<rect x="20" y="78" width="160" height="86" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
-<text class="box" x="100.0" y="100" text-anchor="middle">1. User</text>
-<text class="small" x="100.0" y="118" text-anchor="middle">Text turn</text>
-<text class="small" x="100.0" y="132" text-anchor="middle">inside a session</text>
-<rect x="230" y="78" width="180" height="86" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
-<text class="box" x="320.0" y="100" text-anchor="middle">2. Preprocess</text>
-<text class="small" x="320.0" y="118" text-anchor="middle">Trim, 1000-char cap,</text>
-<text class="small" x="320.0" y="132" text-anchor="middle">case-fold city names</text>
-<rect x="460" y="78" width="200" height="86" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
-<text class="box" x="560.0" y="100" text-anchor="middle">3. Orchestrator</text>
-<text class="small" x="560.0" y="118" text-anchor="middle">Step: collect, quote,</text>
-<text class="small" x="560.0" y="132" text-anchor="middle">revise, or answer</text>
-<rect x="710" y="78" width="200" height="86" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
-<text class="box" x="810.0" y="100" text-anchor="middle">4. Tools and model</text>
-<text class="small" x="810.0" y="118" text-anchor="middle">JSON slot delta, then</text>
-<text class="small" x="810.0" y="132" text-anchor="middle">allowlisted tool calls</text>
-<rect x="960" y="78" width="200" height="86" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
-<text class="box" x="1060.0" y="100" text-anchor="middle">5. Validated reply</text>
-<text class="small" x="1060.0" y="118" text-anchor="middle">INR amounts must</text>
-<text class="small" x="1060.0" y="132" text-anchor="middle">match the tool trace</text>
-<line x1="180" y1="121" x2="230" y2="121" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<line x1="410" y1="121" x2="460" y2="121" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<line x1="660" y1="121" x2="710" y2="121" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<line x1="910" y1="121" x2="960" y2="121" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="20" y="250" width="430" height="100" rx="6" fill="#E7F2F3" stroke="#1F6F78" stroke-width="1.4"/>
-<text class="box" x="235.0" y="272" text-anchor="middle">SQLite task memory (L5)</text>
-<text class="small" x="235.0" y="290" text-anchor="middle">Slots, messages, active itinerary, superseded versions.</text>
-<text class="small" x="235.0" y="304" text-anchor="middle">This record is the memory. It is not the last message alone.</text>
-<line x1="500" y1="164" x2="250" y2="250" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
-<text class="lbl" x="250" y="200" text-anchor="start">READ before the model call</text>
-<line x1="1060" y1="164" x2="400" y2="250" stroke="#8A4B08" stroke-width="1.5" marker-end="url(#w)"/>
-<text class="lbl" x="620" y="210" text-anchor="start">WRITE after validation</text>
-<line x1="810" y1="164" x2="810" y2="390" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
-<text class="lbl" x="822" y="280" text-anchor="start">tool calls</text>
-<rect x="20" y="400" width="300" height="90" rx="6" fill="#F7F1E8" stroke="#8A4B08" stroke-width="1.4"/>
-<text class="box" x="170.0" y="422" text-anchor="middle">Mock catalogue</text>
-<text class="small" x="170.0" y="440" text-anchor="middle">data/catalogue.json</text>
-<text class="small" x="170.0" y="454" text-anchor="middle">Six cities, synthetic fares</text>
-<rect x="460" y="390" width="360" height="100" rx="6" fill="#F7F1E8" stroke="#8A4B08" stroke-width="1.4"/>
-<text class="box" x="640.0" y="412" text-anchor="middle">Four allowlisted tools (L4)</text>
-<text class="small" x="640.0" y="430" text-anchor="middle">lookup_route, estimate_stay,</text>
-<text class="small" x="640.0" y="444" text-anchor="middle">check_budget, build_itinerary</text>
-<line x1="460" y1="440" x2="320" y2="440" stroke="#8A4B08" stroke-width="1.5" marker-end="url(#w)"/>
-<text class="lbl" x="330" y="430" text-anchor="start">read fares</text>
+<text class="sub" x="24" y="52">Streamlit only posts the text. FastAPI calls handle_turn. Teal is a task-row read. Brown is a task-row write.</text>
+<rect x="20" y="78" width="170" height="86" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
+<text class="box" x="105.0" y="100" text-anchor="middle">1. User</text>
+<text class="small" x="105.0" y="118" text-anchor="middle">Types one message</text>
+<rect x="220" y="78" width="190" height="86" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
+<text class="box" x="315.0" y="100" text-anchor="middle">2. Streamlit</text>
+<text class="small" x="315.0" y="118" text-anchor="middle">src/app.py</text>
+<text class="small" x="315.0" y="132" text-anchor="middle">client only</text>
+<rect x="440" y="78" width="190" height="86" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
+<text class="box" x="535.0" y="100" text-anchor="middle">3. FastAPI</text>
+<text class="small" x="535.0" y="118" text-anchor="middle">src/api.py</text>
+<text class="small" x="535.0" y="132" text-anchor="middle">POST /messages</text>
+<rect x="660" y="78" width="210" height="86" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
+<text class="box" x="765.0" y="100" text-anchor="middle">4. handle_turn</text>
+<text class="small" x="765.0" y="118" text-anchor="middle">src/orchestrator.py</text>
+<text class="small" x="765.0" y="132" text-anchor="middle">decides the step</text>
+<rect x="900" y="78" width="230" height="86" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
+<text class="box" x="1015.0" y="100" text-anchor="middle">5. JSON reply</text>
+<text class="small" x="1015.0" y="118" text-anchor="middle">reply, step, slots,</text>
+<text class="small" x="1015.0" y="132" text-anchor="middle">tool_trace</text>
+<line x1="190" y1="121" x2="220" y2="121" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="410" y1="121" x2="440" y2="121" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="630" y1="121" x2="660" y2="121" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="870" y1="121" x2="900" y2="121" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="20" y="250" width="460" height="110" rx="6" fill="#E7F2F3" stroke="#1F6F78" stroke-width="1.4"/>
+<text class="box" x="250.0" y="272" text-anchor="middle">Task memory</text>
+<text class="small" x="250.0" y="290" text-anchor="middle">Now: StandInMemory, cleared when the API stops.</text>
+<text class="small" x="250.0" y="304" text-anchor="middle">Task 3: SQLite, same read and write.</text>
+<line x1="720" y1="164" x2="250" y2="250" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
+<text class="lbl" x="300" y="200" text-anchor="start">READ before the reply is chosen</text>
+<line x1="1010" y1="164" x2="420" y2="250" stroke="#8A4B08" stroke-width="1.5" marker-end="url(#w)"/>
+<text class="lbl" x="700" y="188" text-anchor="start">WRITE after the reply</text>
+<line x1="1000" y1="164" x2="1000" y2="400" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="lbl" x="1010" y="300" text-anchor="start">run_sequence</text>
+<rect x="620" y="400" width="500" height="100" rx="6" fill="#F7F1E8" stroke="#8A4B08" stroke-width="1.4"/>
+<text class="box" x="870.0" y="422" text-anchor="middle">Tools</text>
+<text class="small" x="870.0" y="440" text-anchor="middle">Now: StandInTools returns tools_not_connected.</text>
+<text class="small" x="870.0" y="454" text-anchor="middle">Task 2: lookup_route, estimate_stay, check_budget, build_itinerary.</text>
 </svg>

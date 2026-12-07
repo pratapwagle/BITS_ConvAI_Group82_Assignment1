@@ -14,7 +14,7 @@ This document is the problem statement and the system architecture the Phase I b
 Last four digits: 5231, 5032, 5307, 5089.
 Sum = 20659. `20659 mod 50 = 9`. `P = 9 + 1 = 10`.
 
-P10 requires the group to collect destination, budget, and dates over turns, call validated mock route and cost tools, and revise the itinerary when a constraint changes. The two Phase I capabilities are **L4 tools / function calling** and **L5 memory**. The Appendix A stack is Python, FastAPI, and mock APIs.
+P10 requires the group to collect destination, budget, and dates over turns, call validated mock route and cost tools, and revise the itinerary when a constraint changes. The two Phase I capabilities are **L4 tools / function calling** and **L5 memory**. The running service is FastAPI. Streamlit is the web client and only posts each message to that service. Appendix A lists Python, FastAPI, and mock APIs as a possible stack.
 
 Phase II is a plan only: live inventory tools and itinerary replanning. It is not built or tested in this phase. L6–L8 (embeddings, vector search, RAG) and L9–L16 are outside this design.
 
@@ -104,165 +104,177 @@ For 10–12 Dec the day plan is depart, stay, return. For 10–11 Dec it is depa
 
 ## 5. Overall architecture
 
-One turn follows the path the brief requires: user input, orchestrator, tool and memory operations, validated output. Figure 1 labels where conversation state is read and where it is written.
+One turn follows the path the brief requires: user input, orchestrator, tool and memory operations, validated output. Figure 1 labels where the task row is read and where it is written.
+
+The page at `src/app.py` is Streamlit. It keeps only the session id in the browser. FastAPI in `src/api.py` calls `handle_turn` in `src/orchestrator.py`. That function is the only place that decides the reply.
 
 ![Figure 1. Overall architecture](diagrams/overall-architecture.png)
 
-1. The CLI or HTTP client sends the user text with a session id.
-2. Preprocess trims the text, rejects input over 1000 characters, and case-folds city names against the catalogue.
-3. The orchestrator **reads** the SQLite task row before the model call.
-4. The model returns a JSON slot delta only. Temperature is 0. It does not return the fare.
-5. If a required slot changed or was filled, the registry runs the allowlisted tools against the catalogue.
-6. The reply validator checks every INR amount against the tool trace.
-7. The orchestrator **writes** the new slots, the trace, and the itinerary version after validation.
+1. Streamlit sends `POST /sessions/{id}/messages` with the user text.
+2. Preprocess trims the text, rejects input over 1000 characters, and case-folds the six city names.
+3. The orchestrator **reads** the task row before it interprets the message.
+4. The extractor returns a JSON slot delta only. It does not return a fare. Today this is `StandInExtractor`. Task 4 replaces it with the model at temperature 0.
+5. If a required slot changed or was filled, the orchestrator calls `tools.run_sequence(slots)`. Today `StandInTools` returns `tools_not_connected` and does not invent a fare. Task 2 replaces that call with `lookup_route`, `estimate_stay`, `check_budget`, and `build_itinerary`.
+6. The reply check looks at amounts written as "<number> INR". Task 4 moves this check into `src/validate_reply.py`.
+7. The orchestrator **writes** the slots, the trace, and the reply. Today the write goes to `StandInMemory`, which is a dictionary and is cleared when the API process stops. Task 3 replaces it with SQLite.
 
-Orchestration is a workflow, which is the Session 3 pattern for a form-like task. A bounded tool loop runs only after the required slots exist. An open agent loop is the later L9 pattern and is not used here.
+`GET /health` returns `{"status":"ok"}`. `http://127.0.0.1:8000/` has no page, so the browser shows `{"detail":"Not Found"}`. Swagger is at `/docs`.
+
+Orchestration is a workflow, which is the Session 3 pattern for a form-like task. A tool call runs only after the required slots exist. An open agent loop is the later L9 pattern and is not used here.
 
 ## 6. Components and how they interact
 
 ![Figure 2. Component diagram](diagrams/component-diagram.png)
 
-| Component | Module | Responsibility | Receives | Produces |
+| Component | Module now | Responsibility | Receives | Produces |
 |---|---|---|---|---|
-| CLI | `src/cli.py` | Demo client for the video and the evaluator | User text | `POST` body `{text}` |
-| FastAPI | `src/app.py` | Session and message endpoints | HTTP request | `{reply, step, slots, tool_trace, itinerary_id}` |
-| Preprocess | `src/preprocess.py` | Length, whitespace, city case-fold | Raw text | Cleaned text or a length error |
-| Orchestrator | `src/orchestrator.py` | Goal step and the per-turn loop | Cleaned text, task row | Slot delta applied, tool calls, save |
-| Prompt builder | inside the orchestrator | Assemble this call’s context | Rules, slots, last 6 messages | Message list |
-| LLM client | `src/llm.py` | Structured slot extraction | Prompt, temperature 0 | JSON slot delta |
-| Offline extractor | `src/llm.py` | Same JSON contract without an API key | Prompt | Slot delta and tool-call JSON, never canned prose |
-| Slot checks | `src/slots.py` | Dates, city enum, budget range | Slot delta | Accepted slots or a validation error |
-| Tool registry | `src/tools/registry.py` | Allowlist, Pydantic, cap of 4, no third identical call | Tool name and arguments | Tool result or a structured error |
-| `lookup_route` | `src/tools/route.py` | Route and one-way fare | origin, destination | Route object or `{status: not_found}` |
-| `estimate_stay` | `src/tools/stay.py` | Stay cost | destination, nights | `{nightly_inr, stay_inr}` |
-| `check_budget` | `src/tools/budget.py` | Feasibility | transport, stay, budget | `{feasible, total_inr, surplus_or_deficit_inr}` |
-| `build_itinerary` | `src/tools/itinerary.py` | Day plan from tool figures | Earlier tool results | `{days, total_inr}`, only when feasible |
-| Reply validator | `src/validate_reply.py` | Stop a guessed fare | Draft reply, tool trace | Reply whose INR amounts exist in the trace |
-| Memory store | `src/memory/store.py` | L5 task memory | Session id | Task row, messages, itinerary versions |
-| Catalogue | `data/catalogue.json` | Synthetic fares | Tool read | One route or one nightly rate |
-| Error paths | registry and orchestrator | Return the failure instead of a fare | Invalid input or `not_found` | Clarification, `not_found`, or deficit |
+| Streamlit client | `src/app.py` | Draw the chat. Post the text. | User text | `POST` body `{text}` |
+| FastAPI | `src/api.py` | Sessions, health, and one message route | HTTP request | `{reply, step, slots, tool_trace, itinerary_id}` |
+| Preprocess | `src/preprocess.py` | Length, whitespace, city case-fold | Raw text | Cleaned text or HTTP 422 |
+| Orchestrator | `src/orchestrator.py` | `handle_turn` | Cleaned text, task row | Step, reply, save |
+| Extractor | `StandInExtractor` in `src/standins.py` | Slot keys from a few plain phrases | Text and state | JSON slot delta |
+| Memory | `StandInMemory` in `src/standins.py` | Task row for this process | Session id | Slots, messages, itinerary |
+| Tools | `StandInTools` in `src/standins.py` | Keep the call shape without a fare | Saved slots | `error: tools_not_connected` |
+| Reply check | inside `handle_turn` until Task 4 | INR amounts must already be known | Reply and trace | Reply, or a refusal to show a fare |
+| Contracts | `src/contracts.py` | The five required slot names and an empty task row | — | Names the other tasks implement |
+
+Task 2 replaces `StandInTools` with `src/tools/` and `data/catalogue.json`. Task 3 replaces `StandInMemory` with `src/memory/store.py` and `src/slots.py`. Task 4 replaces `StandInExtractor` and adds `src/validate_reply.py`. The Streamlit file stays a client.
 
 ### Interfaces
 
 | Boundary | Contract |
 |---|---|
 | `POST /sessions` | Response `{session_id}`. Creates an empty task row. |
-| `POST /sessions/{id}/messages` | Body `{text}`. Response `{reply, step, slots, tool_trace, itinerary_id}`. |
-| Memory `load` / `save_turn` | Read and write slots, messages, and itinerary status for one session. |
-| `lookup_route(origin, destination)` | `{mode, distance_km, duration_hr, one_way_inr}` or `{status: not_found}`. |
-| `estimate_stay(destination, nights)` | `{nightly_inr, stay_inr}`. |
-| `check_budget(transport_inr, stay_inr, budget_inr)` | `{feasible, total_inr, surplus_or_deficit_inr}`. |
-| `build_itinerary(...)` | `{days, total_inr}` copied from earlier results. Called only when `feasible` is true. |
+| `POST /sessions/{id}/messages` | Body `{text}`. Response is the `handle_turn` object. |
+| `GET /health` | `{status: "ok"}`. |
+| `memory.load` / `memory.save_turn` | Read and write slots, messages, and itinerary for one session. |
+| `extractor.slot_delta(text, state)` | Dict of slot keys only. |
+| `tools.run_sequence(slots)` | `{tool_trace, itinerary or null, error}`. |
+| `lookup_route(origin, destination)` | Task 2. `{mode, distance_km, duration_hr, one_way_inr}` or `{status: not_found}`. |
+| `estimate_stay(destination, nights)` | Task 2. `{nightly_inr, stay_inr}`. |
+| `check_budget(transport_inr, stay_inr, budget_inr)` | Task 2. `{feasible, total_inr, surplus_or_deficit_inr}`. |
+| `build_itinerary(...)` | Task 2. `{days, total_inr}` copied from earlier results. Called only when feasible. |
 
-The registry refuses tool arguments that differ from the stored slots. A model cannot substitute a city the user did not give and that memory does not hold.
+The tool arguments must be the saved slots. A city that is missing from the current sentence still has to be the city stored on the previous turn.
 
 ### Decision logic
 
-1. Preprocess the turn.
-2. Read the task row and the last six messages.
-3. Obtain a JSON slot delta. Temperature 0.
-4. Apply the delta in code. Invalid dates or an out-of-range budget are not stored.
-5. If a required slot is missing, ask for it. No tool call.
-6. If all required slots are valid and this turn filled or changed one, call `lookup_route`, `estimate_stay`, `check_budget`, and `build_itinerary` only when feasible.
-7. If the user asks about the active plan and no slot changed, read SQLite and answer. No tool call.
-8. If the request is booking, payment, a visa, or weather, reply with the planning scope. No tool call.
-9. Validate the reply. On an INR mismatch, replace the amounts from the trace and log the failure.
-10. Write messages, slots, trace, token counts, and latency. Supersede the previous active itinerary when a new one is stored.
+This is the order in `handle_turn` today.
 
-L2 controls are a clarification for missing slots, a line that the plan is a draft and not a booking, a fallback for out-of-scope requests, and an uncertainty line when the route tool returns `not_found`. There is no booking confirmation because the assistant cannot book.
+1. Preprocess the turn. Empty text or more than 1000 characters returns HTTP 422 and writes nothing.
+2. Read the task row.
+3. If the text asks to book, pay, or asks about a visa or the weather, reply with the planning scope. No tool call.
+4. Obtain a JSON slot delta.
+5. Apply the delta. An end date before the start date, or a budget outside 1000 to 200000, is not stored.
+6. If a required slot is missing, ask for it. No tool call.
+7. If the user asks about the stored plan and no slot changed, answer from the task row. No tool call.
+8. If a required slot changed and all five are present, call `tools.run_sequence` with the saved slots.
+9. Check INR amounts against the trace when a trace exists.
+10. Write the messages, slots, and trace.
+
+L2 controls are a clarification for missing slots, a line that the plan is a draft and not a booking, and a fallback for out-of-scope requests. There is no booking confirmation because the assistant cannot book.
 
 ## 7. Sequence: revising a constraint
 
-Figure 3 is UC-03. The user utterance is only the new budget. The read returns Bengaluru, Jaipur, and 10–12 Dec 2026 from the previous turn. When `check_budget` returns feasible, `build_itinerary` copies those figures into the day plan, and the write then marks v1 superseded and v2 active.
+Figure 3 is the UC-03 path through the code that exists now. The user utterance is only the new budget. The read returns the cities and dates stored on the earlier turn. `run_sequence` receives those saved slots.
+
+Today the stand-in tool returns `tools_not_connected`, so the reply says a fare cannot be given. When Task 2 replaces that stand-in, the same call expands into `lookup_route`, `estimate_stay`, `check_budget`, and `build_itinerary`, and the write stores itinerary v2.
 
 ![Figure 3. UC-03 sequence](diagrams/sequence-uc03.png)
 
 ```mermaid
 sequenceDiagram
     actor User
+    participant Page as Streamlit
     participant API as FastAPI
-    participant Orch as Orchestrator
-    participant Mem as SQLite memory
-    participant Model as LLM client
-    participant Tools as Tool registry
-    User->>API: My budget is 15000
-    API->>Orch: text and session id
-    Orch->>Mem: READ slots and itinerary v1
+    participant Orch as handle_turn
+    participant Mem as Task memory
+    participant Tools as run_sequence
+    User->>Page: My budget is 15000
+    Page->>API: POST /sessions/{id}/messages
+    API->>Orch: cleaned text and session id
+    Orch->>Mem: READ slots and active itinerary
     Mem-->>Orch: Bengaluru, Jaipur, 10-12 Dec, budget 20000
-    Orch->>Model: rules, slot JSON, last 6 messages, utterance
-    Model-->>Orch: slot delta budget_inr = 15000
-    Orch->>Tools: lookup_route(Bengaluru, Jaipur)
-    Tools-->>Orch: one_way 1800, transport 3600
-    Orch->>Tools: estimate_stay(Jaipur, 2)
-    Tools-->>Orch: stay 5000
-    Orch->>Tools: check_budget(3600, 5000, 15000)
-    Tools-->>Orch: feasible, total 8600, surplus 6400
-    Orch->>Tools: build_itinerary from those figures
-    Tools-->>Orch: three-day plan, total 8600
-    Orch->>Mem: WRITE budget 15000, v1 superseded, v2 active
-    API-->>User: revised draft, total 8600, not a booking
+    Orch->>Orch: slot delta budget_inr = 15000
+    Orch->>Tools: run_sequence with saved slots
+    Note over Tools: Task 2 expands this into route, stay, budget, and build
+    Tools-->>Orch: trace, or tools_not_connected today
+    Orch->>Mem: WRITE budget 15000 and the new reply
+    API-->>Page: JSON reply
+    Page-->>User: show the reply
 ```
 
-NT-02 is the tool-failure sequence. After the slots are valid, `lookup_route(Goa, Delhi)` returns `{status: not_found}`. The orchestrator does not call `estimate_stay` or `build_itinerary`. The reply says the catalogue has no such route and contains no fare.
+NT-02 is the tool-failure sequence once Task 2 is connected. `lookup_route(Goa, Delhi)` returns `{status: not_found}`. The reply has no fare.
 
 NT-01 stops before any tool. The slot check rejects an end date before the start date, and the task row is left unchanged.
 
 ## 8. What is retained between turns
 
-| Record | Where | Lifetime | Used for |
+| Record | Where it is now | Where Task 3 puts it | Used for |
 |---|---|---|---|
-| Task slots and step | SQLite | This session, including a process restart | The next tool call and the next question |
-| Itinerary versions | SQLite, status `active` or `superseded` | This session | Revision and UC-05 recall |
-| Last 6 messages | SQLite, copied into the prompt | This session | Pronouns and short-term wording |
-| Tool trace | SQLite, on the itinerary row | This session | Reply validation and the report evidence |
-| User profile across sessions | Not stored | — | Phase I has no cross-session profile |
+| Task slots and step | `StandInMemory` dictionary | SQLite | The next tool call and the next question |
+| Itinerary | Same dictionary, lost on restart | SQLite, `active` or `superseded` | Revision and UC-05 recall |
+| Recent messages | Last six in that dictionary | SQLite, copied into the prompt | Short-term wording |
+| Tool trace | On the saved turn | SQLite, on the itinerary row | Reply check and the report evidence |
+| Browser session id | `st.session_state` only | Not the task memory | So the page can call the same session |
+| User profile across sessions | Not stored | Not stored | Phase I has no cross-session profile |
 
-The L5 evidence is the task row. Repeating the latest message is not enough, because UC-03’s latest message does not contain the cities or the dates that the tools receive.
+The L5 evidence is the task row, not the latest sentence. UC-03 passes only when the tool arguments contain Jaipur and the dates even though the current sentence does not. The stand-in already keeps that row until the API process stops. Task 3 makes the same row survive a restart.
 
 ## 9. Frameworks, libraries, and versions
 
-These pins are the Phase I stack. They were read from PyPI on 6 Dec 2026. The application is not built yet, so these versions are the ones `requirements.txt` will install. Python 3.12.3 is the runtime used to check this document. FastAPI 0.165.2 and Uvicorn 0.55.0 both require Python 3.11 or newer.
+`requirements.txt` is the list a teammate installs. These versions were checked on PyPI on 7 Dec 2026. Python 3.11 or newer is required.
 
 | Piece | Distribution | Version | Why it is here |
 |---|---|---|---|
-| Runtime | CPython | 3.12.3 | Course language. Minimum for this stack is 3.11. |
-| HTTP API | fastapi | 0.165.2 | Appendix A stack. Session and message endpoints. |
-| ASGI server | uvicorn | 0.55.0 | Serves the FastAPI app. |
-| Web layer pulled in by FastAPI | starlette | 1.10.0 | Request and response handling. Pin it so the install is repeatable. |
-| Schemas and tool arguments | pydantic | 2.14.4 | Slot schema and tool-argument checks before a tool runs. |
-| Pydantic runtime | pydantic-core | 2.50.5 | Required by Pydantic 2.14.4. |
-| Model client | openai | 3.65.0 | OpenAI-compatible chat. Temperature 0. JSON schema for the slot delta. |
-| Settings file | python-dotenv | 1.2.4 | Reads placeholders from `.env.example`. No secrets are committed. |
-| Tests | pytest | 9.2.0 | Unit tests and the five dialogues. |
-| Test HTTP client | httpx | 0.29.0 | Calls the API from pytest. |
-| Task memory | sqlite3 in the standard library | SQLite 3.45.1 | External task store. No extra database package. |
-| Catalogue | json in the standard library | — | `data/catalogue.json`. |
+| Runtime | CPython | 3.11 or newer | Course language. 3.12 is the version used while writing this shell. |
+| HTTP API | fastapi | 0.165.2 | Session and message endpoints. |
+| ASGI server | uvicorn | 0.56.0 | Serves the FastAPI app. |
+| Web layer used by FastAPI | starlette | 1.10.0 | Installed with FastAPI. Request and response handling. |
+| Schemas | pydantic | 2.14.4 | Checks the message body. |
+| Pydantic runtime | pydantic-core | 2.50.5 | Installed with Pydantic 2.14.4. |
+| Chat page | streamlit | 1.68.0 | The web client. |
+| Client HTTP calls | httpx | 0.29.0 | Streamlit calls the API. Pytest uses it too. |
+| Tests | pytest | 9.2.0 | `tests/test_shell.py`. |
 
-The OpenAI 3.65.0 client depends on the separate package `httpx2`. That package name is not the test client `httpx` 0.29.0, so both can be installed. `OFFLINE_LLM=1` runs the same tool and memory code without calling the model. Graded transcripts are the live-model runs.
+A model client is not in `requirements.txt` yet. Task 4 adds it when the stand-in extractor is replaced. No API key is required to run Task 1.
 
 ### Latency, reliability, and cost
 
 | Choice | Latency | Reliability | Cost |
 |---|---|---|---|
-| FastAPI, Pydantic, local tools | Tools under 50 ms. | The same catalogue input returns the same fare. Bad arguments are rejected before the tool body runs. | No licence fee. |
-| SQLite | Read and write under 50 ms. | One file. A restart reloads the slots and the active itinerary. | None. |
-| One chat call per turn, temperature 0 | Log the latency. Target is one call, not a free loop. | The reply validator replaces INR amounts that are absent from the trace. | Log input and output tokens. Multiply by the provider’s published price for that run. Do not invent the figure. |
-| Prompt size | Keeps the call small. | Slots are a structured record, so the full chat is not the memory. | System rules, slot JSON, the last six messages, and the current turn. |
+| FastAPI plus Streamlit plus Pydantic | Local. One `handle_turn` per message. | The page and the API share one task row. The browser holds only the session id. | No licence fee. |
+| Stand-in memory | Read and write in the process. | The row is lost when the API stops. Task 3's SQLite file is the restart-safe store. | None. |
+| Stand-in tools | Returns at once. | The same slots always get `tools_not_connected`. No guessed fare. | None. |
+| One extractor call per turn | The stand-in is local. A later model call should stay at one call. | The extractor returns slot keys only. | Log tokens when the model is connected. Do not invent the price. |
 
 ## 10. Error handling
 
 | Case | Where it stops | What the user sees | What is stored |
 |---|---|---|---|
-| Text over 1000 characters | Preprocess | Ask for a shorter message | Nothing new |
-| End date before start date | Slot checks | Ask for a valid range | Slots unchanged. No tool call. |
-| Budget outside 1000–200000 | Slot checks | Ask for a budget in range | Slots unchanged |
-| Route missing, such as Goa–Delhi | `lookup_route` | The catalogue has no such route | `not_found` trace. No fare. No itinerary. |
-| Total above budget | `check_budget` | Deficit from the tool | No call to `build_itinerary`. No itinerary row. |
-| Tool arguments differ from stored slots | Registry | Structured error, then one retry inside the cap of 4 | Failed call is logged |
-| Same tool and arguments a third time | Registry | Stop and explain | No further call |
-| Reply contains an INR amount absent from the trace | Reply validator | Amounts replaced from the trace | The mismatch is logged |
+| Text over 1000 characters | Preprocess, HTTP 422 | Ask for a shorter message | Nothing new |
+| Unknown session id | FastAPI, HTTP 404 | Start again from the home page | Nothing new |
+| End date before start date | `apply_delta` | Ask for a valid range | Slots unchanged. No tool call. |
+| Budget outside 1000–200000 | `apply_delta` | Ask for a budget in range | Slots unchanged |
+| Tools not connected yet | `StandInTools` | The constraints are saved and no fare is given | Slots saved. No itinerary. |
+| Route missing, such as Goa–Delhi | Task 2 `lookup_route` | The catalogue has no such route | `not_found` trace. No fare. |
+| Total above budget | Task 2 `check_budget` | Deficit from the tool | No call to `build_itinerary`. |
+| INR amount absent from the trace | Reply check | The fare is withheld | The mismatch stays in the reply text |
 
-## 11. What this file covers in the brief
+## 11. Four tasks
+
+The work splits on the function names in `src/contracts.py`. No person is named here. The contribution matrix records who did the work after the code exists.
+
+| Task | Code | Finished when |
+|---|---|---|
+| 1. Conversation shell | `src/api.py`, `src/app.py`, `src/orchestrator.py`, `src/preprocess.py`, `src/contracts.py`, `src/standins.py`, `tests/test_shell.py` | Built. Streamlit only posts to FastAPI. A partial request saves the destination and does not call a tool. |
+| 2. Tools and catalogue | `data/catalogue.json`, `src/tools/` | Replaces `StandInTools`. Bengaluru–Jaipur is 8600 for two nights and 6100 for one night. Delhi–Mumbai at budget 3000 is total 12000. Goa–Delhi returns `not_found`. |
+| 3. Memory and slots | `src/memory/store.py`, `src/slots.py` | Replaces `StandInMemory`. A restart still has the slots. A budget change marks the previous itinerary superseded. |
+| 4. Model contract and acceptance tests | the extractor object in `src/api.py`, `src/validate_reply.py`, the eight dialogue tests | Replaces `StandInExtractor`. UC-01 through UC-05, NT-01, NT-02, and NT-03 run against the API. |
+
+Integration is one change in `src/api.py`: point `memory`, `extractor`, and `tools` at the real modules. The Streamlit page stays as it is.
+
+## 12. What this file covers in the brief
 
 | Brief item | Section |
 |---|---|
@@ -276,5 +288,3 @@ The OpenAI 3.65.0 client depends on the separate package `httpx2`. That package 
 | Frameworks, libraries, and versions, with latency, reliability, and cost | Section 9 |
 | Input preprocessing, prompting, application logic, state, L4, L5, output validation, error handling | Sections 6 and 10 |
 | One Phase II enhancement, not implemented | Section 1 |
-
-The graded PDF still needs the live transcripts, the test table, the contribution matrix, and the Microsoft Stream link. Those depend on the implementation. This specification is the design those parts must follow.
