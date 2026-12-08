@@ -12,12 +12,13 @@ from pydantic import BaseModel
 
 from src.orchestrator import handle_turn
 from src.preprocess import PreprocessError, preprocess
-from src.standins import StandInExtractor, StandInMemory, StandInTools
+from src.memory.store import SqliteMemory
+from src.standins import StandInExtractor, StandInTools
 
 app = FastAPI(title="Constraint-Aware Travel Planner")
 
 # Stand-ins until Tasks 2, 3, and 4 replace these three objects.
-memory = StandInMemory()
+memory = SqliteMemory()  # Task 3: SQLite file data/sessions.sqlite
 extractor = StandInExtractor()
 tools = StandInTools()
 
