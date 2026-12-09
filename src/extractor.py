@@ -62,14 +62,16 @@ class SlotExtractor:
             found["destination"] = _canonical_city(destination.group(1))
 
         # Budget numbers count only when the user labels them as a budget.
+        # 20,000 is one amount. A broken group such as 20,00 is not taken,
+        # so the cities and dates in the same sentence are still kept.
         budget = re.search(
             r"\bbudget(?:\s+(?:is|of)(?:\s+only)?|\s+only)?"
-            r"(?:\s*:\s*|\s+)(\d+)\b",
+            r"(?:\s*:\s*|\s+)(\d{1,3}(?:,\d{3})+|\d+)(?![\d,])",
             message,
             re.IGNORECASE,
         )
         if budget:
-            found["budget_inr"] = int(budget.group(1))
+            found["budget_inr"] = int(budget.group(1).replace(",", ""))
 
         _extract_dates(message, found)
         return found

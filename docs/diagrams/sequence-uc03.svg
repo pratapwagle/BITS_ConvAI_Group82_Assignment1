@@ -14,7 +14,7 @@
   <marker id="t" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1F6F78"/></marker>
   <marker id="w" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8A4B08"/></marker>
 </defs>
-<text class="title" x="24" y="28">Figure 3. Sequence — UC-03 through the running shell</text>
+<text class="title" x="24" y="28">Figure 3. Sequence — UC-03 through the running planner</text>
 <text class="sub" x="24" y="48">The budget sentence has no city. handle_turn still passes the saved cities into run_sequence.</text>
 <rect x="8" y="64" width="124" height="30" rx="4" fill="#1B384C"/>
 <text class="tag" x="70" y="84" text-anchor="middle">User</text>
@@ -47,7 +47,7 @@
 <line x1="630" y1="430" x2="1060" y2="430" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
 <text class="lbl" x="638" y="424" text-anchor="start">run_sequence(saved slots)</text>
 <line x1="1060" y1="500" x2="630" y2="500" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
-<text class="lbl" x="1052" y="494" text-anchor="end">trace, or tools_not_connected today</text>
+<text class="lbl" x="1052" y="494" text-anchor="end">trace and itinerary v2</text>
 <line x1="630" y1="570" x2="860" y2="570" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
 <text class="lbl" x="638" y="564" text-anchor="start">WRITE budget 15000 and the reply</text>
 <line x1="420" y1="640" x2="230" y2="640" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>

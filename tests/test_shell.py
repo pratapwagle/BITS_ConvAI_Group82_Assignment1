@@ -1,7 +1,7 @@
 """Tests for the conversation shell only.
 
-The memory, the extractor, and the tools here are fakes. They stand in until
-Tasks 2, 3, and 4 replace them. These tests do not check fares.
+The memory, the extractor, and the tools here are fakes, so these tests
+do not check catalogue fares. tests/test_dialogues.py does that.
 """
 
 from pathlib import Path
@@ -176,6 +176,32 @@ def test_booking_request_does_not_call_tools():
     assert response.status_code == 200
     assert tools.calls == []
     assert "cannot book" in response.json()["reply"]
+
+
+def test_pay_attention_does_not_block_a_trip_sentence():
+    memory = FakeMemory()
+    tools = RecordingTools()
+    slots = {
+        "origin": "Delhi",
+        "destination": "Mumbai",
+        "start_date": "2026-12-10",
+        "end_date": "2026-12-11",
+        "budget_inr": 20000,
+    }
+    client = _use(memory, ScriptedExtractor([slots]), tools)
+    session_id = client.post("/sessions").json()["session_id"]
+    response = client.post(
+        "/sessions/%s/messages" % session_id,
+        json={
+            "text": (
+                "I need to pay attention: from Delhi to Mumbai, "
+                "10-11 Dec 2026, budget 20000."
+            )
+        },
+    )
+    assert response.status_code == 200
+    assert "cannot book" not in response.json()["reply"]
+    assert tools.calls == [slots]
 
 
 def test_long_message_is_rejected_and_not_saved():

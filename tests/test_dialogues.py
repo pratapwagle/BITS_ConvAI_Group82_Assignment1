@@ -1,20 +1,12 @@
 import re
 
 import pytest
-
-try:
-    from src.tools.catalogue import CatalogueTools
-    from src.memory.store import SqliteMemory
-except ImportError:
-    pytest.skip(
-        "Task 2 or Task 3 is not merged yet",
-        allow_module_level=True,
-    )
-
 from fastapi.testclient import TestClient
 
 from src import api
 from src.extractor import SlotExtractor
+from src.memory.store import SqliteMemory
+from src.tools import CatalogueTools
 
 
 @pytest.fixture

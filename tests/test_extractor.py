@@ -117,6 +117,29 @@ def test_budget_separators(text):
     assert SlotExtractor().slot_delta(text, {}) == {"budget_inr": 15000}
 
 
+def test_grouped_budget_is_one_integer_and_keeps_the_other_slots():
+    assert SlotExtractor().slot_delta(
+        "From Delhi to Mumbai, 10-11 Dec 2026, budget 20,000.", {}
+    ) == {
+        "origin": "Delhi",
+        "destination": "Mumbai",
+        "start_date": "2026-12-10",
+        "end_date": "2026-12-11",
+        "budget_inr": 20000,
+    }
+
+
+def test_broken_budget_group_does_not_drop_the_other_slots():
+    assert SlotExtractor().slot_delta(
+        "From Delhi to Mumbai, 10-11 Dec 2026, budget 20,00.", {}
+    ) == {
+        "origin": "Delhi",
+        "destination": "Mumbai",
+        "start_date": "2026-12-10",
+        "end_date": "2026-12-11",
+    }
+
+
 def test_city_mentions_without_origin_or_destination_context_are_ignored():
     assert SlotExtractor().slot_delta(
         "I like Jaipur, and Chennai is busy.", {}

@@ -41,8 +41,8 @@
 <line x1="870" y1="121" x2="900" y2="121" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="20" y="250" width="460" height="110" rx="6" fill="#E7F2F3" stroke="#1F6F78" stroke-width="1.4"/>
 <text class="box" x="250.0" y="272" text-anchor="middle">Task memory</text>
-<text class="small" x="250.0" y="290" text-anchor="middle">Now: StandInMemory, cleared when the API stops.</text>
-<text class="small" x="250.0" y="304" text-anchor="middle">Task 3: SQLite, same read and write.</text>
+<text class="small" x="250.0" y="290" text-anchor="middle">SQLite file data/sessions.sqlite.</text>
+<text class="small" x="250.0" y="304" text-anchor="middle">The row is kept when the API stops.</text>
 <line x1="720" y1="164" x2="250" y2="250" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
 <text class="lbl" x="300" y="200" text-anchor="start">READ before the reply is chosen</text>
 <line x1="1010" y1="164" x2="420" y2="250" stroke="#8A4B08" stroke-width="1.5" marker-end="url(#w)"/>
@@ -51,6 +51,6 @@
 <text class="lbl" x="1010" y="300" text-anchor="start">run_sequence</text>
 <rect x="620" y="400" width="500" height="100" rx="6" fill="#F7F1E8" stroke="#8A4B08" stroke-width="1.4"/>
 <text class="box" x="870.0" y="422" text-anchor="middle">Tools</text>
-<text class="small" x="870.0" y="440" text-anchor="middle">Now: StandInTools returns tools_not_connected.</text>
-<text class="small" x="870.0" y="454" text-anchor="middle">Task 2: lookup_route, estimate_stay, check_budget, build_itinerary.</text>
+<text class="small" x="870.0" y="440" text-anchor="middle">CatalogueTools reads data/catalogue.json.</text>
+<text class="small" x="870.0" y="454" text-anchor="middle">lookup_route, estimate_stay, check_budget, build_itinerary.</text>
 </svg>

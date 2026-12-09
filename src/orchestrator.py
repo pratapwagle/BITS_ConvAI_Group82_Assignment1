@@ -2,16 +2,27 @@
 
 Task 1 owns this file. Streamlit never calls it. FastAPI does.
 
-The model, the database, and the fare tools are called through the objects
-passed in. Those objects come from the other tasks, or from stand-ins.
+The database and the fare tools are the objects passed in.
 """
+
+import re
 
 from src.contracts import REQUIRED_SLOTS, SLOT_LABELS
 
-# A booking or a weather question is outside this assistant. L2 fallback.
-OUT_OF_SCOPE_WORDS = ("book", "payment", "pay", "visa", "weather")
+# Whole words only. "pay attention" is not a payment, and "book" inside
+# another word is not a booking request. L2 fallback.
+_OUT_OF_SCOPE = re.compile(
+    r"\b(?:book|booking|payment|pay|visa|weather)\b",
+    re.IGNORECASE,
+)
 # A follow-up that should read the stored plan instead of calling tools. L5.
 RECALL_WORDS = ("what happens", "day 1", "what is my budget", "itinerary")
+
+
+def _is_out_of_scope(text):
+    """True when the user is asking to book, pay, or check a visa or the weather."""
+    lowered = text.lower().replace("pay attention", " ")
+    return _OUT_OF_SCOPE.search(lowered) is not None
 
 
 def handle_turn(session_id, text, memory, extractor, tools):
@@ -24,7 +35,7 @@ def handle_turn(session_id, text, memory, extractor, tools):
 
     # L2: booking, payment, visa, and weather are out of scope.
     # We do not store a new trip and we do not call a tool.
-    if any(word in lowered for word in OUT_OF_SCOPE_WORDS):
+    if _is_out_of_scope(text):
         reply = (
             "I can help you draft a trip from a destination, dates, and a budget. "
             "I cannot book, take payment, or check a visa or the weather."

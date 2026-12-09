@@ -14,7 +14,31 @@ import os
 import httpx
 import streamlit as st
 
-API_BASE_URL = os.environ.get("API_BASE_URL", "http://127.0.0.1:8000")
+
+def _api_base_url():
+    """Prefer the shell variable. Otherwise read API_BASE_URL from .env.
+
+    Streamlit does not load .env. Copying .env.example is how a teammate
+    points this page at an API that is not on this machine. An exported
+    variable still wins, so a shell setting is not overwritten.
+    """
+    exported = os.environ.get("API_BASE_URL")
+    if exported:
+        return exported
+    env_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env")
+    if os.path.isfile(env_path):
+        with open(env_path, encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                if key.strip() == "API_BASE_URL":
+                    return value.strip().strip('"').strip("'") or "http://127.0.0.1:8000"
+    return "http://127.0.0.1:8000"
+
+
+API_BASE_URL = _api_base_url()
 
 st.set_page_config(page_title="Travel planner")
 st.title("Constraint-Aware Travel Planner")

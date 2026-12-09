@@ -39,17 +39,17 @@
 <line x1="730" y1="113" x2="770" y2="113" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
 <text class="lbl" x="736" y="104" text-anchor="start">clean</text>
 <rect x="30" y="210" width="300" height="90" rx="6" fill="#F7F1E8" stroke="#8A4B08" stroke-width="1.4"/>
-<text class="box" x="180.0" y="232" text-anchor="middle">StandInExtractor</text>
-<text class="small" x="180.0" y="250" text-anchor="middle">src/standins.py</text>
-<text class="small" x="180.0" y="264" text-anchor="middle">Task 4 replaces this</text>
+<text class="box" x="180.0" y="232" text-anchor="middle">SlotExtractor</text>
+<text class="small" x="180.0" y="250" text-anchor="middle">src/extractor.py</text>
+<text class="small" x="180.0" y="264" text-anchor="middle">slot keys only, no fare</text>
 <rect x="360" y="210" width="320" height="90" rx="6" fill="#E7F2F3" stroke="#1F6F78" stroke-width="1.4"/>
-<text class="box" x="520.0" y="232" text-anchor="middle">StandInMemory</text>
-<text class="small" x="520.0" y="250" text-anchor="middle">src/standins.py</text>
-<text class="small" x="520.0" y="264" text-anchor="middle">Task 3 replaces this with SQLite</text>
+<text class="box" x="520.0" y="232" text-anchor="middle">SqliteMemory</text>
+<text class="small" x="520.0" y="250" text-anchor="middle">src/memory/store.py</text>
+<text class="small" x="520.0" y="264" text-anchor="middle">data/sessions.sqlite</text>
 <rect x="710" y="210" width="340" height="90" rx="6" fill="#F7F1E8" stroke="#8A4B08" stroke-width="1.4"/>
-<text class="box" x="880.0" y="232" text-anchor="middle">StandInTools</text>
-<text class="small" x="880.0" y="250" text-anchor="middle">src/standins.py</text>
-<text class="small" x="880.0" y="264" text-anchor="middle">Task 2 replaces run_sequence</text>
+<text class="box" x="880.0" y="232" text-anchor="middle">CatalogueTools</text>
+<text class="small" x="880.0" y="250" text-anchor="middle">src/tools/</text>
+<text class="small" x="880.0" y="264" text-anchor="middle">four catalogue calls</text>
 <line x1="850" y1="152" x2="180" y2="210" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
 <text class="lbl" x="400" y="190" text-anchor="start">slot delta</text>
 <line x1="860" y1="152" x2="520" y2="210" stroke="#1F6F78" stroke-width="1.5" marker-end="url(#t)"/>
@@ -57,7 +57,7 @@
 <line x1="900" y1="152" x2="880" y2="210" stroke="#1B384C" stroke-width="1.5" marker-end="url(#a)"/>
 <text class="lbl" x="910" y="176" text-anchor="start">slots</text>
 <rect x="30" y="350" width="1020" height="80" rx="6" fill="#F4F7F8" stroke="#1B384C" stroke-width="1.4"/>
-<text class="box" x="540.0" y="372" text-anchor="middle">Reply check inside handle_turn</text>
-<text class="small" x="540.0" y="390" text-anchor="middle">Amounts written as a number plus INR must already be in the trace, the itinerary, or the saved slots.</text>
-<text class="small" x="540.0" y="404" text-anchor="middle">Task 4 moves this check to src/validate_reply.py.</text>
+<text class="box" x="540.0" y="372" text-anchor="middle">validate_reply</text>
+<text class="small" x="540.0" y="390" text-anchor="middle">src/validate_reply.py</text>
+<text class="small" x="540.0" y="404" text-anchor="middle">An INR amount must already be in the tool trace.</text>
 </svg>
