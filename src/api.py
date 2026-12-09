@@ -14,14 +14,14 @@ from src.orchestrator import handle_turn
 from src.preprocess import PreprocessError, preprocess
 from src.memory.store import SqliteMemory
 from src.extractor import SlotExtractor
-from src.standins import StandInTools
+from src.tools import CatalogueTools
 
 app = FastAPI(title="Constraint-Aware Travel Planner")
 
-# Task 2 tools are still a stand-in until the catalogue implementation is merged.
+# All three real modules are connected: Task 3 memory, Task 4 extractor, Task 2 tools.
 memory = SqliteMemory()  # Task 3: SQLite file data/sessions.sqlite
 extractor = SlotExtractor()
-tools = StandInTools()
+tools = CatalogueTools()
 
 
 class MessageIn(BaseModel):

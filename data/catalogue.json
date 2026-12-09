@@ -1,0 +1,19 @@
+{
+  "currency": "INR",
+  "routes": [
+    {"cities": ["Bengaluru", "Jaipur"], "mode": "train", "distance_km": 1500, "duration_hours": 24, "one_way_inr": 1800},
+    {"cities": ["Delhi", "Mumbai"], "mode": "flight", "distance_km": 1150, "duration_hours": 2, "one_way_inr": 4000},
+    {"cities": ["Delhi", "Jaipur"], "mode": "train", "distance_km": 280, "duration_hours": 5, "one_way_inr": 800},
+    {"cities": ["Mumbai", "Goa"], "mode": "train", "distance_km": 600, "duration_hours": 12, "one_way_inr": 1200},
+    {"cities": ["Chennai", "Bengaluru"], "mode": "train", "distance_km": 350, "duration_hours": 6, "one_way_inr": 900},
+    {"cities": ["Bengaluru", "Mumbai"], "mode": "flight", "distance_km": 850, "duration_hours": 2, "one_way_inr": 4500}
+  ],
+  "nightly_standard_inr": {
+    "Jaipur": 2500,
+    "Mumbai": 4000,
+    "Delhi": 3000,
+    "Goa": 3500,
+    "Bengaluru": 3000,
+    "Chennai": 2800
+  }
+}
