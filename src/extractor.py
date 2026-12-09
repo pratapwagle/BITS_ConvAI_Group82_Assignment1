@@ -126,4 +126,3 @@ def _extract_dates(message, found):
         if start is not None and end is not None:
             found["start_date"] = start
             found["end_date"] = end
-
