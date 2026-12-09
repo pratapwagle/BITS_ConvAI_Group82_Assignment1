@@ -68,7 +68,8 @@ class CatalogueTools:
         # 4. Itinerary, only for a trip that fits. Amounts are copied across.
         plan_args = {
             "origin": origin, "destination": destination,
-            "start_date": slots["start_date"], "nights": nights, "mode": route["mode"],
+            "start_date": slots["start_date"], "end_date": slots["end_date"],
+            "nights": nights, "mode": route["mode"],
             "transport_inr": transport_inr, "stay_inr": stay["stay_inr"],
             "total_inr": budget["total_inr"],
             "surplus_or_deficit_inr": budget["surplus_or_deficit_inr"],
