@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .env
+# Task 3: local chat database. Never commit a test trip.
+data/sessions.sqlite
