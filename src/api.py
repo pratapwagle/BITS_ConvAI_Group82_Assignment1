@@ -12,14 +12,15 @@ from pydantic import BaseModel
 
 from src.orchestrator import handle_turn
 from src.preprocess import PreprocessError, preprocess
-from src.standins import StandInExtractor, StandInMemory, StandInTools
+from src.standins import StandInExtractor, StandInMemory
+from src.tools import CatalogueTools
 
 app = FastAPI(title="Constraint-Aware Travel Planner")
 
 # Stand-ins until Tasks 2, 3, and 4 replace these three objects.
 memory = StandInMemory()
 extractor = StandInExtractor()
-tools = StandInTools()
+tools = CatalogueTools()
 
 
 class MessageIn(BaseModel):
