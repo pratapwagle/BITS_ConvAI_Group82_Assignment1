@@ -37,7 +37,7 @@ One turn is user text, then `handle_turn`, then the tool and memory calls, then 
 
 `GET /health` returns `{"status":"ok"}`. `http://127.0.0.1:8000/` has no page. Swagger is at `/docs`.
 
-A tool call runs only after origin, destination, dates, and budget are valid. Booking, payment, a visa, and the weather are refused and do not call a tool. A question about the stored plan, such as day 1 or the budget, is answered from SQLite and does not call a tool. L6–L16 and the Phase II live inventory are not in this build. `src/standins.py` is leftover from the first shell and is not wired in.
+A tool call runs only after origin, destination, dates, and budget are valid. Booking, payment, a visa, and the weather are refused and do not call a tool. A question about the stored plan, such as day 1 or the budget, is answered from SQLite and does not call a tool. L6–L16 and the Phase II live inventory are not in this build.
 
 ![Figure 3. A budget change uses the saved cities and dates](docs/diagrams/sequence-uc03.png)
 

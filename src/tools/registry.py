@@ -25,7 +25,7 @@ def load_catalogue(path=CATALOGUE_PATH):
 
 
 class CatalogueTools:
-    """Replaces StandInTools. The orchestrator calls run_sequence(slots)."""
+    """The orchestrator calls run_sequence(slots)."""
 
     def __init__(self, catalogue=None):
         self.catalogue = catalogue or load_catalogue()

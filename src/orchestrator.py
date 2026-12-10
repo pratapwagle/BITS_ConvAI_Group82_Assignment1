@@ -124,11 +124,6 @@ def _recall_reply(state):
 def _reply_from_tools(slots, result):
     """Build the sentence from the tool payload. Do not add the rupees here."""
     error = result.get("error")
-    if error == "tools_not_connected":
-        return (
-            "I have saved the trip details. The route and cost tools are not "
-            "connected yet, so I cannot give a fare."
-        )
     if error == "not_found":
         return (
             "There is no route in the catalogue for those cities. "

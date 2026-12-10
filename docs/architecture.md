@@ -138,7 +138,7 @@ Orchestration is a workflow, which is the Session 3 pattern for a form-like task
 | Reply check | `validate_reply` in `src/validate_reply.py` | INR amounts must already be in the trace | Reply and trace | Reply, or a refusal to show a fare |
 | Contracts | `src/contracts.py` | The five required slot names and an empty task row | — | Names shared by the modules |
 
-`src/standins.py` still contains the first-shell classes. `src/api.py` does not construct them. The Streamlit file stays a client.
+The Streamlit file stays a client.
 
 ### Interfaces
 
@@ -271,7 +271,7 @@ The work splits on the function names in `src/contracts.py`. Names and files are
 | 3. Memory and slots | Vignesh M (2025ab05307) | SQLite at `data/sessions.sqlite` keeps the slots, the last six messages, and the itinerary after a restart. A reversed date or a budget outside 1000–200000 is rejected. A later change marks the old itinerary `superseded` and stores a new one. | `src/memory/store.py`, `src/slots.py` |
 | 4. Extractor, reply check, and dialogue tests | Gopinath V (2025aa05089) | Rules read origin, destination, dates, and budget, including `20,000` as one amount, and never return a fare. `validate_reply` blocks an INR amount that is not in the tool trace. The dialogue tests run UC-01 through UC-05 in one session, then NT-01, NT-02, and NT-03. | `src/extractor.py`, `src/validate_reply.py`, `tests/test_dialogues.py` |
 
-`src/api.py` already points `memory`, `extractor`, and `tools` at those modules. The Streamlit page stays a client. `src/standins.py` is not wired in.
+`src/api.py` already points `memory`, `extractor`, and `tools` at those modules. The Streamlit page stays a client.
 
 ## 12. What this file covers in the brief
 

@@ -1,13 +1,10 @@
-"""The calls that join Task 1 to the other three tasks.
+"""The names the shell shares with the other three tasks.
 
-Task 1 (this shell) calls these names. It does not implement the real modules.
+- Task 3, src/memory/store.py: memory.create, memory.load, memory.apply_delta, memory.save_turn.
+- Task 4, src/extractor.py and src/validate_reply.py: extractor.slot_delta and validate_reply.
+- Task 2, src/tools/: tools.run_sequence.
 
-- Task 3 provides memory.create, memory.load, memory.apply_delta, memory.save_turn.
-- Task 4 provides extractor.slot_delta and validate_reply.
-- Task 2 provides tools.run_sequence.
-
-Until those files exist, src/standins.py supplies temporary versions so the
-API can start. The shell tests use their own fakes.
+The shell tests use their own fakes and do not open the catalogue or SQLite.
 """
 
 # L2: these five fields must be present before any tool is called.
@@ -34,7 +31,7 @@ def empty_slots():
 
 
 def empty_state(session_id):
-    """The task row Task 3 will later store in SQLite.
+    """The task row SqliteMemory stores in SQLite.
 
     step stays "collect" until the five slots are filled.
     itinerary stays None until a tool run builds one.

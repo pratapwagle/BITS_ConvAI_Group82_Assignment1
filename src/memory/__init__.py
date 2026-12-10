@@ -1,4 +1,4 @@
-"""Task 3: the SQLite task memory that replaces StandInMemory."""
+"""Task 3: the SQLite task memory."""
 
 from src.memory.store import SqliteMemory
 

@@ -4,7 +4,7 @@ The task row outlives the turn. When a request finishes, the slots, the step,
 the last tool trace and the itinerary versions stay in a SQLite file. So a
 later sentence such as "My budget is 15000" can still use Jaipur, Bengaluru
 and 10-12 Dec, even though that sentence does not itself contain a city or
-a date. The row also survives an API restart, which StandInMemory did not.
+a date. The row also survives an API restart.
 
 Three tables:
     sessions     one row per chat: step, the five slots, the last tool trace
@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS itineraries (
 
 
 class SqliteMemory:
-    """Same four methods as StandInMemory, so handle_turn does not change."""
+    """create, load, apply_delta, and save_turn. handle_turn calls these four."""
 
     def __init__(self, path=None):
         # Tests pass their own temporary file so they never share a database.
